@@ -208,7 +208,18 @@ function PrePathFrame:UpdateRows()
         if data.noTimer then
             row.timer:SetText("")
         elseif index == self.activeIndex then
-            row.timer:SetText(GetLocaleString()=="ru" and "Активен" or "Active")
+            local locale = GetLocaleString()
+            if locale == "ru" then
+                row.timer:SetText("Активен")
+            elseif locale == "de" then
+                row.timer:SetText("Aktiv")
+            elseif locale == "fr" then
+                row.timer:SetText("Actif")
+            elseif locale == "zh" then
+                row.timer:SetText("活跃")
+            else
+                row.timer:SetText("Active")
+            end
         elseif self.cycleStartTime and self.activeIndex then
             local steps = 0
 
